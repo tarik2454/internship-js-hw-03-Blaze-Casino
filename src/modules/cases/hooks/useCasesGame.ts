@@ -91,6 +91,8 @@ export const useCasesGame = (): UseCasesGameReturn => {
     }
   };
 
+  // validateCasePrice удалена, используется validateBet из utils/validation
+
   const handleStartAnimation = () => {
     if (isAnimating) return;
 

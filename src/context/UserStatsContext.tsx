@@ -9,7 +9,6 @@ import { type UserStats, UserStatsContext } from "./types";
 import { storage } from "../utils/storage";
 import { UserStatsSchema } from "../utils/schemas";
 import { logger } from "../utils/logger";
-import { toast } from "react-toastify";
 import { STORAGE_KEYS } from "../constants/storageKeys";
 import { getCurrentUser } from "../api/user";
 
@@ -35,7 +34,7 @@ export const UserStatsProvider = ({ children }: { children: ReactNode }) => {
     storage.set(STORAGE_KEYS.USER_DATA, stats);
   }, [stats]);
 
-  const fetchUserData = async (forceRefresh = false): Promise<void> => {
+  const fetchUserData = async (forceRefresh = false) => {
     try {
       const user = await getCurrentUser();
 
@@ -64,7 +63,6 @@ export const UserStatsProvider = ({ children }: { children: ReactNode }) => {
       });
     } catch (error) {
       logger.error("Failed to fetch user data:", error);
-      toast.error("Failed to load user data. Please try again.");
     } finally {
       setIsLoading(false);
     }
@@ -74,7 +72,7 @@ export const UserStatsProvider = ({ children }: { children: ReactNode }) => {
     fetchUserData();
   }, []);
 
-  const updateStats = (
+  const updateStats = async (
     amount: number,
     extraStats?: Partial<Omit<UserStats, "balance" | "username">>,
   ) => {
@@ -98,7 +96,7 @@ export const UserStatsProvider = ({ children }: { children: ReactNode }) => {
     });
   };
 
-  const refreshStats = (): Promise<void> => fetchUserData(true);
+  const refreshStats = () => fetchUserData(true);
 
   const registerGameActivity = useCallback(
     (gameId: string, isActive: boolean) => {

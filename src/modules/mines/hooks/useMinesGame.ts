@@ -69,7 +69,7 @@ export const useMinesGame = (): UseMinesGameReturn => {
   }, [gameState, cells, minePositions]);
 
   const setBetAmount = useCallback((amount: number) => {
-    validateBet(amount); // Balance is checked in the UI layer.
+    validateBet(amount); // Баланс проверяется на уровне UI
     setBetAmountState(amount);
   }, []);
 

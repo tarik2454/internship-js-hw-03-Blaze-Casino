@@ -12,7 +12,7 @@ export const ClaimBonus = () => {
     null,
   );
 
-  const claimBonus = () => {
+  const claimBonus = async () => {
     const now = Date.now();
     const COOLDOWN = 60 * 1000;
     if (lastBonusClaimTime && now - lastBonusClaimTime < COOLDOWN) {
@@ -25,7 +25,7 @@ export const ClaimBonus = () => {
     }
 
     try {
-      updateStats(10);
+      await updateStats(10);
       setLastBonusClaimTime(now);
       toast.success("Bonus claimed!");
     } catch (error) {

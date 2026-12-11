@@ -18,6 +18,10 @@ export const Login = () => {
     formState: { errors, isSubmitting },
   } = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
+    defaultValues: {
+      email: "test-user@gmail.com",
+      password: "123456",
+    },
   });
 
   const onSubmit = async (data: LoginFormData) => {
