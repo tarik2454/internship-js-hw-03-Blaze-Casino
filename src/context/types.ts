@@ -13,7 +13,7 @@ export interface UserStatsContextType extends UserStats {
   updateStats: (
     amount: number,
     extraStats?: Partial<Omit<UserStats, "balance" | "username">>,
-  ) => Promise<void>;
+  ) => void;
   deductBetAndUpdateStats: (betAmount: number) => void;
   refreshStats: () => Promise<void>;
   isAnyGameActive: boolean;

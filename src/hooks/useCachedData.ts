@@ -1,16 +1,16 @@
 import { useState, useEffect, startTransition } from "react";
 import { z } from "zod";
-import { storage, safeParseJSON } from "../utils/storage";
+import { storage } from "../utils/storage";
 
-interface CacheOptions {
+interface CacheOptions<T> {
   ttl?: number;
   key: string;
-  schema?: z.ZodSchema<unknown>;
+  schema?: z.ZodSchema<T>;
 }
 
 export const useCachedData = <T>(
   fetchFn: () => Promise<T>,
-  options: CacheOptions,
+  options: CacheOptions<T>,
 ) => {
   const [data, setData] = useState<T | null>(null);
   const [loading, setLoading] = useState(true);
@@ -24,31 +24,17 @@ export const useCachedData = <T>(
       const age = Date.now() - parseInt(cachedTime, 10);
       if (!options.ttl || age < options.ttl) {
         try {
-          let parsedData: T;
+          const parsedData: T = options.schema
+            ? options.schema.parse(JSON.parse(cached))
+            : JSON.parse(cached);
 
-          if (options.schema) {
-            parsedData = safeParseJSON(
-              cached,
-              options.schema as z.ZodSchema<T>,
-              null as T,
-            ) as T;
-            if (parsedData !== null) {
-              startTransition(() => {
-                setData(parsedData);
-                setLoading(false);
-              });
-              return;
-            }
-          } else {
-            parsedData = JSON.parse(cached) as T;
-            startTransition(() => {
-              setData(parsedData);
-              setLoading(false);
-            });
-            return;
-          }
+          startTransition(() => {
+            setData(parsedData);
+            setLoading(false);
+          });
+          return;
         } catch {
-          // Если парсинг не удался, загружаем заново
+          // If parsing fails, fetch fresh data.
         }
       }
     }
