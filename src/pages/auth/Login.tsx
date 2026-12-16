@@ -18,9 +18,10 @@ export const Login = () => {
     formState: { errors, isSubmitting },
   } = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
+    // These public credentials belong to the separate Rocket Casino demo account.
     defaultValues: {
-      email: "",
-      password: "",
+      email: "rocket-demo-bef864ca@example.com",
+      password: "vIKLUkpnsliKeY2EyFZInSvr",
     },
   });
 
