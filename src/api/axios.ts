@@ -3,7 +3,7 @@ import { storage } from "../utils/storage";
 import { STORAGE_KEYS } from "../constants/storageKeys";
 
 const baseURL =
-  "https://backend-internship-js-hw-03-blaze-casino.onrender.com/api";
+  "https://backend-internship-js-hw-03-blaze-casino.vercel.app/api";
 
 export const API = axios.create({
   baseURL,
